@@ -1,0 +1,548 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Access key til Web3Forms hentes fra .env (PUBLIC_ betyr at den kan vises i nettleseren)
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const isConfigured = accessKey.trim() !== '';
+---
+
+<Layout title="Kontakt – Fjordhytter Senja – Demo">
+	<main class="contact-page">
+		<div class="container">
+			<header class="page-intro">
+				<h1>Send forespørsel</h1>
+				<p class="lead">
+					Dette er en forespørsel, ikke en bestilling. Vi svarer med pris og ledige datoer.
+				</p>
+				<p class="demo-note" role="note">
+					<strong>Demo:</strong> innsendte forespørsler går til eieren av demo-nettsiden, ikke til
+					en ekte hytteutleier.
+				</p>
+			</header>
+
+			{
+				!isConfigured && (
+					<div class="notice notice-warning" role="alert">
+						<strong>Skjemaet er ikke satt opp ennå.</strong> Legg inn
+						<code>PUBLIC_WEB3FORMS_KEY</code> i <code>.env</code> og start dev-serveren på nytt.
+					</div>
+				)
+			}
+
+			<!-- Takkemelding: vises etter vellykket innsending -->
+			<div id="form-success" class="notice notice-success" role="status" tabindex="-1" hidden>
+				<h2>Takk for forespørselen!</h2>
+				<p>Vi har mottatt meldingen din og svarer deg innen to virkedager.</p>
+				<p class="small"><strong>Demo:</strong> dette er en fiktiv bedrift.</p>
+			</div>
+
+			<form
+				id="inquiry-form"
+				class="form"
+				method="POST"
+				action="https://api.web3forms.com/submit"
+				data-configured={isConfigured ? 'true' : 'false'}
+			>
+				<input type="hidden" name="access_key" value={accessKey} />
+				<input type="hidden" name="subject" value="Ny forespørsel – Fjordhytter Senja (Demo)" />
+				<input type="hidden" name="from_name" value="Fjordhytter Senja – nettside" />
+				<!-- Honeypot mot spam: skjult for alle, også skjermlesere -->
+				<input
+					type="checkbox"
+					name="botcheck"
+					style="display:none"
+					tabindex="-1"
+					autocomplete="off"
+				/>
+
+				<div class="field">
+					<label for="name">Navn</label>
+					<input
+						id="name"
+						name="name"
+						type="text"
+						required
+						maxlength="100"
+						autocomplete="name"
+						aria-describedby="name-error"
+					/>
+					<p id="name-error" class="error" hidden></p>
+				</div>
+
+				<div class="field">
+					<label for="email">E-post</label>
+					<input
+						id="email"
+						name="email"
+						type="email"
+						required
+						autocomplete="email"
+						aria-describedby="email-error"
+					/>
+					<p id="email-error" class="error" hidden></p>
+				</div>
+
+				<div class="field">
+					<label for="phone">Telefon <span class="optional">(valgfritt)</span></label>
+					<input
+						id="phone"
+						name="phone"
+						type="tel"
+						autocomplete="tel"
+						pattern="\+?[0-9 ]{8,15}"
+						aria-describedby="phone-error"
+					/>
+					<p id="phone-error" class="error" hidden></p>
+				</div>
+
+				<fieldset class="field-group">
+					<legend>Datoer</legend>
+					<div class="field">
+						<label for="arrival">Ankomst</label>
+						<input
+							id="arrival"
+							name="arrival"
+							type="date"
+							required
+							aria-describedby="arrival-error"
+						/>
+						<p id="arrival-error" class="error" hidden></p>
+					</div>
+					<div class="field">
+						<label for="departure">Avreise</label>
+						<input
+							id="departure"
+							name="departure"
+							type="date"
+							required
+							aria-describedby="departure-error"
+						/>
+						<p id="departure-error" class="error" hidden></p>
+					</div>
+				</fieldset>
+
+				<div class="field field-narrow">
+					<label for="guests">Antall personer</label>
+					<input
+						id="guests"
+						name="guests"
+						type="number"
+						required
+						min="1"
+						max="6"
+						step="1"
+						value="2"
+						inputmode="numeric"
+						aria-describedby="guests-hint guests-error"
+					/>
+					<p id="guests-hint" class="hint">Fra 1 til 6 personer.</p>
+					<p id="guests-error" class="error" hidden></p>
+				</div>
+
+				<div class="field">
+					<label for="message">Melding</label>
+					<textarea
+						id="message"
+						name="message"
+						rows="6"
+						required
+						minlength="10"
+						maxlength="2000"
+						aria-describedby="message-error"></textarea>
+					<p id="message-error" class="error" hidden></p>
+				</div>
+
+				<p id="form-error" class="notice notice-error" role="alert" hidden></p>
+
+				<button class="button" type="submit" disabled={!isConfigured}>Send forespørsel</button>
+
+				<p class="privacy">
+					Vi bruker opplysningene bare til å svare på forespørselen din. Skjemaet sendes via
+					tjenesten Web3Forms til e-posten vår. Vi deler ikke opplysningene med andre og sletter dem
+					når forespørselen er ferdig behandlet.
+				</p>
+			</form>
+		</div>
+	</main>
+
+	<footer class="site-footer">
+		<p>Fjordhytter Senja er en demo-nettside. Ikke en ekte bedrift.</p>
+	</footer>
+</Layout>
+
+<script>
+	// Skjemalogikk: datoer, egne feilmeldinger og innsending til Web3Forms
+	const form = document.querySelector<HTMLFormElement>('#inquiry-form');
+	const success = document.querySelector<HTMLElement>('#form-success');
+	const formError = document.querySelector<HTMLElement>('#form-error');
+
+	// Dato i lokal tid som ÅÅÅÅ-MM-DD (toISOString bruker UTC og kan gi feil dag)
+	const toDateValue = (date: Date) => {
+		const month = String(date.getMonth() + 1).padStart(2, '0');
+		const day = String(date.getDate()).padStart(2, '0');
+		return `${date.getFullYear()}-${month}-${day}`;
+	};
+
+	const addDays = (value: string, days: number) => {
+		const [year, month, day] = value.split('-').map(Number);
+		return toDateValue(new Date(year, month - 1, day + days));
+	};
+
+	if (form && success && formError) {
+		const arrival = form.querySelector<HTMLInputElement>('#arrival')!;
+		const departure = form.querySelector<HTMLInputElement>('#departure')!;
+		const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+		const fields = Array.from(
+			form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+				'.field input, .field textarea'
+			)
+		);
+
+		// Tidligste dato settes i nettleseren, siden siden er statisk bygget
+		const today = toDateValue(new Date());
+		arrival.min = today;
+		departure.min = addDays(today, 1);
+
+		arrival.addEventListener('change', () => {
+			if (arrival.value) {
+				departure.min = addDays(arrival.value, 1);
+			}
+			if (departure.value) {
+				validateField(departure);
+			}
+		});
+
+		// Egne norske feilmeldinger i stedet for nettleserens standardtekster
+		form.noValidate = true;
+
+		const getErrorMessage = (field: HTMLInputElement | HTMLTextAreaElement): string => {
+			const { validity } = field;
+
+			if (field.id === 'departure' && field.value && arrival.value && field.value <= arrival.value) {
+				return 'Avreise må være etter ankomst.';
+			}
+			if (validity.valid) {
+				return '';
+			}
+
+			switch (field.id) {
+				case 'name':
+					return 'Skriv inn navnet ditt.';
+				case 'email':
+					return validity.valueMissing
+						? 'Skriv inn e-postadressen din.'
+						: 'Skriv inn en gyldig e-postadresse, for eksempel navn@eksempel.no.';
+				case 'phone':
+					return 'Skriv inn et gyldig telefonnummer med 8–15 sifre, eller la feltet stå tomt.';
+				case 'arrival':
+					return validity.valueMissing
+						? 'Velg ankomstdato.'
+						: 'Ankomst kan ikke være tidligere enn i dag.';
+				case 'departure':
+					return validity.valueMissing ? 'Velg avreisedato.' : 'Avreise må være etter ankomst.';
+				case 'guests':
+					return 'Velg mellom 1 og 6 personer.';
+				case 'message':
+					return validity.valueMissing
+						? 'Skriv en kort melding.'
+						: 'Meldingen må ha minst 10 tegn.';
+				default:
+					return 'Sjekk dette feltet.';
+			}
+		};
+
+		const validateField = (field: HTMLInputElement | HTMLTextAreaElement) => {
+			const message = getErrorMessage(field);
+			const errorElement = document.getElementById(`${field.id}-error`);
+
+			if (errorElement) {
+				errorElement.textContent = message;
+				errorElement.hidden = message === '';
+			}
+			if (message) {
+				field.setAttribute('aria-invalid', 'true');
+			} else {
+				field.removeAttribute('aria-invalid');
+			}
+			return message === '';
+		};
+
+		// Sjekk feltet når brukeren forlater det, og fjern feilen mens det rettes
+		fields.forEach((field) => {
+			field.addEventListener('blur', () => {
+				if (field.value !== '' || field.hasAttribute('aria-invalid')) {
+					validateField(field);
+				}
+			});
+			field.addEventListener('input', () => {
+				if (field.hasAttribute('aria-invalid')) {
+					validateField(field);
+				}
+			});
+		});
+
+		form.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			formError.hidden = true;
+
+			const invalidFields = fields.filter((field) => !validateField(field));
+			if (invalidFields.length > 0) {
+				invalidFields[0].focus();
+				return;
+			}
+
+			if (form.dataset.configured !== 'true') {
+				return;
+			}
+
+			submitButton.disabled = true;
+			submitButton.textContent = 'Sender …';
+
+			try {
+				const response = await fetch(form.action, {
+					method: 'POST',
+					headers: { Accept: 'application/json' },
+					body: new FormData(form),
+				});
+				const result = await response.json();
+
+				if (!response.ok || !result.success) {
+					throw new Error(result.message ?? 'Ukjent feil');
+				}
+
+				// Vis takkemeldingen og flytt fokus dit
+				form.hidden = true;
+				success.hidden = false;
+				success.focus();
+			} catch {
+				formError.textContent = 'Noe gikk galt. Prøv igjen, eller send oss en e-post.';
+				formError.hidden = false;
+				submitButton.disabled = false;
+				submitButton.textContent = 'Send forespørsel';
+			}
+		});
+	}
+</script>
+
+<style>
+	/* Mobil først */
+	.container {
+		max-width: 40rem;
+		margin: 0 auto;
+		padding: 0 1.25rem;
+	}
+
+	.contact-page {
+		padding: 3rem 0 4rem;
+	}
+
+	.page-intro h1 {
+		margin: 0 0 0.75rem;
+		font-size: clamp(2rem, 6vw, 3rem);
+	}
+
+	.lead {
+		margin: 0 0 1rem;
+		font-size: 1.15rem;
+	}
+
+	.demo-note {
+		margin: 0 0 2rem;
+		padding: 0.75rem 1rem;
+		border-left: 4px solid var(--aksent);
+		background: var(--hvit);
+		font-size: 0.95rem;
+	}
+
+	/* Skjema */
+	.form {
+		display: grid;
+		gap: 1.25rem;
+		padding: 1.5rem;
+		border-radius: var(--radius);
+		background: var(--hvit);
+		box-shadow: var(--shadow);
+	}
+
+	.form[hidden] {
+		display: none;
+	}
+
+	.field {
+		display: grid;
+		gap: 0.35rem;
+	}
+
+	.field-narrow input {
+		max-width: 8rem;
+	}
+
+	label,
+	legend {
+		font-weight: 600;
+	}
+
+	.optional {
+		font-weight: 400;
+	}
+
+	input,
+	textarea {
+		width: 100%;
+		padding: 0.7rem 0.85rem;
+		border: 1px solid #6b7c88;
+		border-radius: 0.5rem;
+		background: var(--hvit);
+		color: var(--sjo);
+		font: inherit;
+	}
+
+	textarea {
+		resize: vertical; /* Kan bare strekkes nedover, ikke til siden */
+		min-height: 8rem; /* Nok plass til noen linjer fra start */
+	}
+
+	input:focus-visible,
+	textarea:focus-visible {
+		outline: 3px solid var(--aksent);
+		outline-offset: 1px;
+		border-color: var(--sjo);
+	}
+
+	/* Feltet med feil: rød ramme i tillegg til tekst (ikke bare farge) */
+	[aria-invalid='true'] {
+		border: 2px solid #b3261e;
+	}
+
+	.error {
+		margin: 0;
+		color: #b3261e;
+		font-size: 0.95rem;
+		font-weight: 600;
+	}
+
+	.error::before {
+		content: '⚠ ';
+	}
+
+	.hint {
+		margin: 0;
+		color: #4a5a66;
+		font-size: 0.9rem;
+	}
+
+	.field-group {
+		display: grid;
+		gap: 1.25rem;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	.field-group legend {
+		margin-bottom: 0.5rem;
+		padding: 0;
+		font-family: var(--font-heading);
+		font-size: 1.2rem;
+	}
+
+	/* Knapp: hvit tekst på mørk aksent (5,11:1) */
+	.button {
+		justify-self: start;
+		padding: 0.9rem 1.75rem;
+		border: 0;
+		border-radius: 999px;
+		background: var(--aksent-mork);
+		color: var(--hvit);
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+		transition: background-color 0.2s ease;
+	}
+
+	.button:hover:not(:disabled) {
+		background: #8f4c1f;
+	}
+
+	.button:disabled {
+		background: #6b7c88;
+		cursor: not-allowed;
+	}
+
+	.privacy {
+		margin: 0;
+		color: #4a5a66;
+		font-size: 0.9rem;
+	}
+
+	/* Meldingsbokser */
+	.notice {
+		margin: 0 0 1.5rem;
+		padding: 1rem 1.25rem;
+		border-radius: 0.5rem;
+		border-left: 4px solid;
+	}
+
+	.notice-warning {
+		border-color: var(--aksent);
+		background: #fbeee3;
+	}
+
+	.notice-error {
+		margin: 0;
+		border-color: #b3261e;
+		background: #fdecea;
+		color: #8c1d18;
+	}
+
+	.notice-success {
+		border-color: #2e6b3f;
+		background: #e8f3eb;
+	}
+
+	.notice-success h2 {
+		margin: 0 0 0.5rem;
+		font-size: 1.5rem;
+	}
+
+	.notice-success p {
+		margin: 0 0 0.5rem;
+	}
+
+	.notice-success:focus-visible {
+		outline-offset: 4px;
+	}
+
+	.small {
+		font-size: 0.9rem;
+	}
+
+	.site-footer {
+		padding: 2rem 1.25rem;
+		font-size: 0.9rem;
+		text-align: center;
+	}
+
+	.site-footer p {
+		margin: 0;
+	}
+
+	/* Nettbrett og større */
+	@media (min-width: 48rem) {
+		.contact-page {
+			padding: 4.5rem 0 6rem;
+		}
+
+		.form {
+			padding: 2.5rem;
+		}
+
+		.field-group {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.field-group legend {
+			grid-column: 1 / -1;
+		}
+	}
+</style>
