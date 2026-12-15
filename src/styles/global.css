@@ -119,3 +119,50 @@ img {
 	letter-spacing: 0.05em;
 	text-transform: uppercase;
 }
+
+/* Innledning øverst på undersider: overskrift, ingress og demo-notat */
+.page-intro {
+	max-width: 40rem;
+	margin-bottom: 2.5rem;
+}
+
+.page-intro h1 {
+	margin: 0 0 0.75rem;
+	font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.lead {
+	margin: 0 0 1rem;
+	font-size: 1.15rem;
+}
+
+/* Tydelig merknad om at innholdet er fiktivt */
+.demo-note {
+	margin: 0;
+	padding: 0.75rem 1rem;
+	border-left: 4px solid var(--aksent);
+	background: var(--hvit);
+	font-size: 0.95rem;
+}
+
+/* Avsluttende oppfordring på mørk bakgrunn */
+.cta {
+	padding: 4.5rem 0;
+	background: var(--sjo);
+	color: var(--hvit);
+	text-align: center;
+}
+
+.cta h2 {
+	margin: 0 0 0.75rem;
+	font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.cta p {
+	margin: 0 0 2rem;
+}
+
+/* Hvit fokusramme, siden aksentfargen er for svak mot mørk bakgrunn */
+.cta .button:focus-visible {
+	outline-color: var(--hvit);
+}

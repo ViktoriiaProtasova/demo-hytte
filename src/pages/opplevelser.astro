@@ -1,0 +1,110 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import { activities } from '../data/opplevelser';
+---
+
+<Layout title="Opplevelser – Fjordhytter Senja – Demo">
+	<main>
+		<div class="activities-page">
+			<div class="container">
+				<header class="page-intro">
+					<h1>Opplevelser på Senja</h1>
+					<p class="lead">
+						Fjell, fjord og åpent hav ligger rett utenfor døra. Her er noen av mulighetene,
+						uansett om du er her for nordlyset i vintermørket eller de lyse sommernettene.
+					</p>
+					<p class="demo-note" role="note">
+						<strong>Demo:</strong> tekstene er generelle eksempler. Vi tilbyr ikke egne turer.
+					</p>
+				</header>
+
+				<ul class="activity-list">
+					{
+						activities.map((activity, index) => (
+							<li>
+								<article class="card activity-card">
+									<Image
+										class="card-image"
+										src={activity.image}
+										alt={activity.alt}
+										widths={[400, 800, 1200]}
+										sizes="(min-width: 72rem) 34rem, (min-width: 48rem) 50vw, 100vw"
+										loading={index === 0 ? 'eager' : 'lazy'}
+									/>
+									<span class="badge">Demo</span>
+									<div class="card-body">
+										<h2>{activity.title}</h2>
+										<p class="season">
+											Sesong: <strong>{activity.season}</strong>
+										</p>
+										<p>{activity.text}</p>
+									</div>
+								</article>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</div>
+
+		<section class="cta" aria-labelledby="cta-title">
+			<div class="container">
+				<h2 id="cta-title">Lyst til å oppleve Senja?</h2>
+				<p>Send en uforpliktende forespørsel, så svarer vi så snart vi kan.</p>
+				<a class="button" href="/kontakt">Send forespørsel</a>
+			</div>
+		</section>
+	</main>
+</Layout>
+
+<style>
+	/* Mobil først: kortene under hverandre */
+	.activities-page {
+		padding: 3rem 0 4rem;
+	}
+
+	.activity-list {
+		display: grid;
+		gap: 1.75rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.activity-card {
+		position: relative;
+	}
+
+	.activity-card .card-body {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	.activity-card h2 {
+		margin: 0;
+		font-size: 1.6rem;
+	}
+
+	/* Sesong som liten merkelapp, samme stil som fasilitetene på hytter-siden */
+	.season {
+		align-self: flex-start;
+		padding: 0.2rem 0.75rem;
+		border-radius: 999px;
+		background: var(--sand);
+		font-size: 0.9rem;
+	}
+
+	/* Nettbrett og større: 2 kolonner */
+	@media (min-width: 48rem) {
+		.activities-page {
+			padding: 4.5rem 0 6rem;
+		}
+
+		.activity-list {
+			grid-template-columns: repeat(2, 1fr);
+			gap: 2rem;
+		}
+	}
+</style>

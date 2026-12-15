@@ -14,3 +14,5 @@ Alle bilder ligger i `src/assets/images/` og er hentet fra [Unsplash](https://un
 | nordlyshytta-stue-med-peis.jpg | KI-generert (Flow) | – | Cabin_interior_with_northern_lights_fcea0e8d_2K.jpg | – |
 | takeheim-hytte-i-take.jpg | KI-generert (Flow) | – | Cabin_on_hillside_above_fjord_2422bf5b_2K.jpg | – |
 | baerstua-badstue-ved-fjellvann.jpg | KI-generert (Flow) | – | Scandinavian_cabin_sauna_overloo…_b90b7e1b.jpg | – |
+| fiske-fra-robat.jpg | KI-generert (Flow) | – | – | – |
+| kajakk-i-bukta.jpg | KI-generert (Flow) | – | – | – |
