@@ -1,0 +1,55 @@
+/* Felles farger, fonter og grunnstil for hele nettstedet */
+:root {
+	--sjo: #1f3a4d;
+	--sand: #f4efe6;
+	--aksent: #c8743a;
+	/* Mørkere aksent for tekst og knapper: hvit tekst på --aksent har for lav kontrast */
+	--aksent-mork: #a65a26;
+	--hvit: #ffffff;
+
+	--font-heading: 'Fraunces', Georgia, 'Times New Roman', serif;
+	--font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+	--radius: 1rem;
+	--shadow: 0 0.5rem 1.5rem rgb(31 58 77 / 0.1);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+}
+
+body {
+	font-family: var(--font-body);
+	font-size: 1.0625rem;
+	line-height: 1.65;
+	color: var(--sjo);
+	background: var(--sand);
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--font-heading);
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+/* Tydelig fokusramme for tastaturbrukere */
+:focus-visible {
+	outline: 3px solid var(--aksent);
+	outline-offset: 3px;
+}

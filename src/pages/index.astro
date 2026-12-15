@@ -1,11 +1,496 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import heroImage from '../assets/images/fjord-med-svingete-vei.jpg';
+import viewImage from '../assets/images/fjell-og-fjord-i-take.jpg';
+import auroraImage from '../assets/images/nordlys-over-fjorden.jpg';
+import cabinsImage from '../assets/images/oransje-hytter-under-fjellet.jpg';
+
+// Kortene i seksjonen "Hvorfor oss"
+const features = [
+	{
+		title: 'Utsikt over havet',
+		text: 'Alle hyttene ligger ved sjøen, med store vinduer mot fjorden.',
+		image: viewImage,
+		alt: 'Grønne fjell i tåke over en turkis fjord med en liten bygd',
+	},
+	{
+		title: 'Nær naturen',
+		text: 'Fjelltopper, fiske og nordlys rett utenfor døra.',
+		image: auroraImage,
+		alt: 'Grønt nordlys over snødekte fjell og en opplyst bygd ved fjorden',
+	},
+	{
+		title: 'Familievennlig',
+		text: 'God plass til hele familien og trygt uteområde for barna.',
+		image: cabinsImage,
+		alt: 'Oransje trehus ved en steinstrand under et bratt fjell',
+	},
+];
+
+// Fiktive gjesteomtaler (Demo)
+const testimonials = [
+	{
+		quote: 'Utsikten fra stua var helt magisk. Vi så nordlyset to av tre netter.',
+		author: 'Ingrid, Bodø',
+	},
+	{
+		quote: 'Barna elsket å leke i fjæra, og hytta hadde alt vi trengte.',
+		author: 'Familien Hansen, Trondheim',
+	},
+	{
+		quote: 'Stille, rent og vakkert. Perfekt for å koble av.',
+		author: 'Marco, Milano',
+	},
+];
+
+// Fotografer for bildene som brukes på siden (navn og profiler fra CREDITS.md)
+const photographers = [
+	{ name: 'Felix Bacher', url: 'https://unsplash.com/@bacherfelix' },
+	{ name: 'Alexander Sinn', url: 'https://unsplash.com/@swimstaralex' },
+	{ name: 'Lukas Seitz', url: 'https://unsplash.com/@lukasseitz' },
+	{ name: 'David Becker', url: 'https://unsplash.com/@beckerworks' },
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Fjordhytter Senja – Demo">
+	<main>
+		<!-- Hero: bilde i full bredde med mørk overlay for lesbar tekst -->
+		<section class="hero" aria-labelledby="hero-title">
+			<Image
+				class="hero-image"
+				src={heroImage}
+				alt="Blank fjord omgitt av grønne fjell og en svingete vei langs skogen"
+				widths={[800, 1200, 1600, 2400]}
+				sizes="100vw"
+				loading="eager"
+				fetchpriority="high"
+			/>
+			<div class="hero-content container">
+				<p class="eyebrow">Hytteutleie på Senja</p>
+				<h1 id="hero-title">Koselige hytter ved havet på Senja</h1>
+				<p class="lead">
+					Våkn opp til fjordutsikt, frisk sjøluft og stillhet. Hyttene våre passer like godt for
+					rolige helger som for aktive ferier.
+				</p>
+				<p class="hero-facts">Fra 1&nbsp;200&nbsp;kr/natt · 4 hytter · 2–6 personer</p>
+				<a class="button" href="/kontakt">Send forespørsel</a>
+			</div>
+		</section>
+
+		<section class="section features" aria-labelledby="features-title">
+			<div class="container">
+				<h2 id="features-title" class="section-title">Hvorfor oss</h2>
+				<ul class="card-list">
+					{
+						features.map((feature) => (
+							<li>
+								<article class="card">
+									<Image
+										class="card-image"
+										src={feature.image}
+										alt={feature.alt}
+										widths={[400, 800, 1200]}
+										sizes="(min-width: 48rem) 33vw, 100vw"
+									/>
+									<div class="card-body">
+										<h3>{feature.title}</h3>
+										<p>{feature.text}</p>
+									</div>
+								</article>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</section>
+
+		<section class="section testimonials" aria-labelledby="testimonials-title">
+			<div class="container">
+				<h2 id="testimonials-title" class="section-title">Hva gjestene sier</h2>
+				<p class="demo-note"><strong>Demo:</strong> omtalene er fiktive.</p>
+				<ul class="testimonial-list">
+					{
+						testimonials.map((testimonial) => (
+							<li>
+								<figure class="testimonial">
+									<span class="badge">Demo</span>
+									<blockquote>
+										<p>{testimonial.quote}</p>
+									</blockquote>
+									<figcaption>{testimonial.author}</figcaption>
+								</figure>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</section>
+
+		<section class="cta" aria-labelledby="cta-title">
+			<div class="container">
+				<h2 id="cta-title">Klar for en tur til Senja?</h2>
+				<p>Send en uforpliktende forespørsel, så svarer vi så snart vi kan.</p>
+				<a class="button" href="/kontakt">Send forespørsel</a>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container">
+			<!-- Fiktiv kontaktinformasjon, tydelig merket Demo -->
+			<div class="contact">
+				<p class="contact-title">
+					<span class="badge-small">Demo</span> Fiktiv kontaktinformasjon
+				</p>
+				<address>
+					<span>Demoveien 1, 9300 Finnsnes</span>
+					<span>Telefon: +47 000 00 000</span>
+					<span>E-post: post@fjordhytter.example</span>
+				</address>
+			</div>
+			<p>Fjordhytter Senja er en demo-nettside. Ikke en ekte bedrift.</p>
+			<p class="credits">
+				Foto:{' '}
+				{
+					photographers.map((photographer, index) => (
+						<>
+							<a href={photographer.url}>{photographer.name}</a>
+							{index < photographers.length - 2 ? ', ' : index === photographers.length - 2 ? ' og ' : ''}
+						</>
+					))
+				}{' '}
+				på <a href="https://unsplash.com">Unsplash</a>.
+			</p>
+		</div>
+	</footer>
 </Layout>
+
+<style>
+	/* Mobil først; større skjermer får tillegg i media-spørringen nederst */
+	.container {
+		max-width: 72rem;
+		margin: 0 auto;
+		padding: 0 1.25rem;
+	}
+
+	/* Hero */
+	.hero {
+		position: relative;
+		display: grid;
+		align-items: end;
+		min-height: 75svh;
+		color: var(--hvit);
+		overflow: hidden;
+	}
+
+	.hero-image {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	/*
+	 * Overlay i sjøfargen. På mobil og nettbrett går teksten over hele bredden,
+	 * så overlayen er jevnt mørk (minst 72 % gir minst cirka 5:1 mot hvit tekst,
+	 * selv over de lyseste delene av bildet).
+	 */
+	.hero::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			180deg,
+			rgb(31 58 77 / 0.72) 0%,
+			rgb(31 58 77 / 0.75) 45%,
+			rgb(31 58 77 / 0.9) 100%
+		);
+	}
+
+	.hero-content {
+		position: relative;
+		z-index: 1;
+		width: 100%;
+		padding-top: 4rem;
+		padding-bottom: 3.5rem;
+	}
+
+	.eyebrow {
+		margin: 0 0 0.75rem;
+		font-size: 0.85rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	.hero h1 {
+		margin: 0 0 1rem;
+		max-width: 16ch;
+		font-size: clamp(2.25rem, 7vw, 4rem);
+	}
+
+	.lead {
+		margin: 0 0 1.25rem;
+		max-width: 36rem;
+		font-size: 1.15rem;
+	}
+
+	/* Nøkkelfakta under ingressen */
+	.hero-facts {
+		margin: 0 0 2rem;
+		font-size: 0.95rem;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+	}
+
+	/* Knapp: hvit tekst på mørk aksent (kontrast over 4,5:1) */
+	.button {
+		display: inline-block;
+		padding: 0.9rem 1.75rem;
+		border-radius: 999px;
+		background: var(--aksent-mork);
+		color: var(--hvit);
+		font-weight: 600;
+		text-decoration: none;
+		transition: background-color 0.2s ease;
+	}
+
+	.button:hover {
+		background: #8f4c1f;
+	}
+
+	.button:focus-visible {
+		outline-color: var(--hvit);
+	}
+
+	/* Felles seksjonsstil */
+	.section {
+		padding: 4.5rem 0;
+	}
+
+	.section-title {
+		margin: 0 0 2.5rem;
+		font-size: clamp(1.75rem, 4vw, 2.5rem);
+	}
+
+	/* Strek i aksentfarge under seksjonsoverskrifter */
+	.section-title::after {
+		content: '';
+		display: block;
+		width: 3rem;
+		height: 3px;
+		margin-top: 0.75rem;
+		background: var(--aksent);
+	}
+
+	/* Hvorfor oss: kort med bilde */
+	.card-list,
+	.testimonial-list {
+		display: grid;
+		gap: 1.75rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.card {
+		height: 100%;
+		overflow: hidden;
+		border-radius: var(--radius);
+		background: var(--hvit);
+		box-shadow: var(--shadow);
+	}
+
+	.card-image {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+
+	.card-body {
+		padding: 1.5rem 1.5rem 1.75rem;
+	}
+
+	.card h3 {
+		margin: 0 0 0.5rem;
+		font-size: 1.4rem;
+	}
+
+	.card p {
+		margin: 0;
+	}
+
+	/* Gjesteomtaler */
+	.testimonials {
+		background: var(--hvit);
+	}
+
+	.testimonials .section-title {
+		margin-bottom: 0.75rem;
+	}
+
+	.demo-note {
+		margin: 0 0 2.5rem;
+		font-size: 0.95rem;
+	}
+
+	.testimonial {
+		position: relative;
+		height: 100%;
+		margin: 0;
+		padding: 2rem 1.5rem 1.5rem;
+		border-radius: var(--radius);
+		background: var(--sand);
+	}
+
+	/* Dekorativt sitattegn */
+	.testimonial::before {
+		content: '“';
+		display: block;
+		height: 2.5rem;
+		font-family: var(--font-heading);
+		font-size: 4rem;
+		line-height: 1;
+		color: var(--aksent);
+	}
+
+	.badge {
+		position: absolute;
+		top: 1rem;
+		right: 1rem;
+		padding: 0.15rem 0.6rem;
+		border-radius: 999px;
+		background: var(--sjo);
+		color: var(--hvit);
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+	}
+
+	.testimonial blockquote {
+		margin: 0 0 1rem;
+	}
+
+	.testimonial blockquote p {
+		margin: 0;
+		font-family: var(--font-heading);
+		font-size: 1.2rem;
+		line-height: 1.45;
+	}
+
+	.testimonial figcaption {
+		font-size: 0.95rem;
+		font-weight: 600;
+	}
+
+	/* Avsluttende oppfordring */
+	.cta {
+		padding: 4.5rem 0;
+		background: var(--sjo);
+		color: var(--hvit);
+		text-align: center;
+	}
+
+	.cta h2 {
+		margin: 0 0 0.75rem;
+		font-size: clamp(1.75rem, 4vw, 2.5rem);
+	}
+
+	.cta p {
+		margin: 0 0 2rem;
+	}
+
+	/* Footer */
+	.site-footer {
+		padding: 2rem 0;
+		font-size: 0.9rem;
+		text-align: center;
+	}
+
+	.site-footer p {
+		margin: 0 0 0.5rem;
+	}
+
+	.contact {
+		margin: 0 auto 1.5rem;
+		padding-bottom: 1.5rem;
+		border-bottom: 1px solid rgb(31 58 77 / 0.15);
+	}
+
+	.contact-title {
+		font-weight: 600;
+	}
+
+	.contact address {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		font-style: normal;
+	}
+
+	.badge-small {
+		display: inline-block;
+		padding: 0.05rem 0.5rem;
+		border-radius: 999px;
+		background: var(--sjo);
+		color: var(--hvit);
+		font-size: 0.7rem;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		vertical-align: 0.1em;
+	}
+
+	/* Lenker i sjøfarge: --aksent-mork på sand gir bare 4,47:1 */
+	.site-footer a {
+		color: var(--sjo);
+		text-underline-offset: 0.2em;
+	}
+
+	/* Nettbrett og større */
+	@media (min-width: 48rem) {
+		.hero {
+			min-height: 85svh;
+		}
+
+		.hero-content {
+			padding-bottom: 5rem;
+		}
+
+		.section {
+			padding: 6rem 0;
+		}
+
+		.card-list,
+		.testimonial-list {
+			grid-template-columns: repeat(3, 1fr);
+			gap: 2rem;
+		}
+	}
+
+	/*
+	 * Bred skjerm: teksten står i venstre halvdel, så overlayen går fra mørk venstre
+	 * til nesten gjennomsiktig høyre. Den er minst 78 % mørk fram til 60 % av bredden,
+	 * der ingressen slutter (også ved 1024 px), så kontrasten holder seg over 4,5:1.
+	 */
+	@media (min-width: 64rem) {
+		.hero::after {
+			background: linear-gradient(
+				90deg,
+				rgb(31 58 77 / 0.9) 0%,
+				rgb(31 58 77 / 0.78) 60%,
+				rgb(31 58 77 / 0.3) 82%,
+				rgb(31 58 77 / 0.08) 100%
+			);
+		}
+
+		.contact address {
+			flex-direction: row;
+			justify-content: center;
+			gap: 1.5rem;
+		}
+	}
+</style>
