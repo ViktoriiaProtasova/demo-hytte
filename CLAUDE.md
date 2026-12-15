@@ -12,6 +12,7 @@ Demo-nettside for webdesign-bedriften min (ENK, Finnsnes). Fiktiv bedrift, merke
 - Hemmeligheter kun i .env, og .env skal være i .gitignore.
 - Én liten oppgave om gangen. Ikke endre filer jeg ikke har bedt om.
 - Forklar endringene kort på ukrainsk.
+- Ikke start eller stopp dev-serveren. Den kjører allerede i et eget vindu.
 
 ## Sider
 Forside, Hytter, Opplevelser, Kontakt (forespørselsskjema, ikke booking).
