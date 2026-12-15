@@ -1,46 +1,42 @@
-# Astro Starter Kit: Basics
+# Fjordhytter Senja (demo)
+
+Demo-nettside for hytteutleie på Senja, laget for å vise frem webdesign. **Fjordhytter Senja er en fiktiv bedrift**: hyttene, prisene, omtalene og kontaktinformasjonen finnes ikke, og alt er tydelig merket «Demo» på nettsiden.
+
+Sider: Forside, Hytter, Opplevelser og Kontakt (forespørselsskjema, ikke booking).
+
+## Teknologi
+
+- [Astro](https://astro.build) med HTML, CSS og vanlig JavaScript
+- Node.js 24
+- Skjemaet på kontaktsiden sendes via [Web3Forms](https://web3forms.com)
+
+## Kjøre lokalt
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Nettsiden kjører da på <http://localhost:4321>.
 
-## 🚀 Project Structure
+Andre kommandoer:
 
-Inside of your Astro project, you'll see the following folders and files:
+| Kommando          | Hva den gjør                                  |
+| :---------------- | :-------------------------------------------- |
+| `npm run check`   | Typesjekk og diagnostikk med `astro check`    |
+| `npm run build`   | Bygger den ferdige nettsiden til `dist/`      |
+| `npm run preview` | Viser den bygde nettsiden lokalt              |
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+## Miljøvariabler
+
+Kontaktskjemaet trenger en access key fra Web3Forms. Kopier `.env.example` til `.env` og fyll inn nøkkelen:
+
+```sh
+cp .env.example .env
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+`.env` skal aldri legges inn i git (den står i `.gitignore`). Uten nøkkel vises en melding på kontaktsiden om at skjemaet ikke er satt opp.
 
-## 🧞 Commands
+## Bilder
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Landskapsbildene er fra [Unsplash](https://unsplash.com). Bildene av hyttene og noen av aktivitetsbildene er KI-generert. Se [CREDITS.md](CREDITS.md) for fotografer og kilder til hvert bilde.
