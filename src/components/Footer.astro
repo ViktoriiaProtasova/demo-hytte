@@ -1,0 +1,97 @@
+---
+// Felles footer for alle sider: fiktiv kontaktinfo, demo-tekst og fotokreditter
+
+// Alle fotografene i CREDITS.md, hver bare én gang
+const photographers = [
+	{ name: 'Felix Bacher', url: 'https://unsplash.com/@bacherfelix' },
+	{ name: 'Alexander Sinn', url: 'https://unsplash.com/@swimstaralex' },
+	{ name: 'Lukas Seitz', url: 'https://unsplash.com/@lukasseitz' },
+	{ name: 'David Becker', url: 'https://unsplash.com/@beckerworks' },
+	{ name: 'Samuele Bertoli', url: 'https://unsplash.com/@ingsamu' },
+];
+---
+
+<footer class="site-footer">
+	<div class="container">
+		<!-- Fiktiv kontaktinformasjon, tydelig merket Demo -->
+		<div class="contact">
+			<p class="contact-title">
+				<span class="badge-small">Demo</span> Fiktiv kontaktinformasjon
+			</p>
+			<address>
+				<span>Demoveien 1, 9300 Finnsnes</span>
+				<span>Telefon: +47 000 00 000</span>
+				<span>E-post: post@fjordhytter.example</span>
+			</address>
+		</div>
+		<p>Fjordhytter Senja er en demo-nettside. Ikke en ekte bedrift.</p>
+		<p class="credits">
+			Foto:{' '}
+			{
+				photographers.map((photographer, index) => (
+					<>
+						<a href={photographer.url}>{photographer.name}</a>
+						{index < photographers.length - 2 ? ', ' : index === photographers.length - 2 ? ' og ' : ''}
+					</>
+				))
+			}{' '}
+			på <a href="https://unsplash.com">Unsplash</a>.
+		</p>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		padding: 2rem 0;
+		font-size: 0.9rem;
+		text-align: center;
+	}
+
+	.site-footer p {
+		margin: 0 0 0.5rem;
+	}
+
+	.contact {
+		margin: 0 auto 1.5rem;
+		padding-bottom: 1.5rem;
+		border-bottom: 1px solid rgb(31 58 77 / 0.15);
+	}
+
+	.contact-title {
+		font-weight: 600;
+	}
+
+	.contact address {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		font-style: normal;
+	}
+
+	.badge-small {
+		display: inline-block;
+		padding: 0.05rem 0.5rem;
+		border-radius: 999px;
+		background: var(--sjo);
+		color: var(--hvit);
+		font-size: 0.7rem;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		vertical-align: 0.1em;
+	}
+
+	/* Lenker i sjøfarge: --aksent-mork på sand gir bare 4,47:1 */
+	.site-footer a {
+		color: var(--sjo);
+		text-underline-offset: 0.2em;
+	}
+
+	/* Bred skjerm: kontaktinfo på én linje */
+	@media (min-width: 64rem) {
+		.contact address {
+			flex-direction: row;
+			justify-content: center;
+			gap: 1.5rem;
+		}
+	}
+</style>

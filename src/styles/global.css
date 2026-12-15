@@ -53,3 +53,69 @@ img {
 	outline: 3px solid var(--aksent);
 	outline-offset: 3px;
 }
+
+/* Felles innholdsbredde */
+.container {
+	max-width: 72rem;
+	margin: 0 auto;
+	padding: 0 1.25rem;
+}
+
+/* Knapp: hvit tekst på mørk aksent (kontrast over 4,5:1) */
+.button {
+	display: inline-block;
+	padding: 0.9rem 1.75rem;
+	border-radius: 999px;
+	background: var(--aksent-mork);
+	color: var(--hvit);
+	font-weight: 600;
+	text-decoration: none;
+	transition: background-color 0.2s ease;
+}
+
+.button:hover {
+	background: #8f4c1f;
+}
+
+/* Kort med bilde */
+.card {
+	height: 100%;
+	overflow: hidden;
+	border-radius: var(--radius);
+	background: var(--hvit);
+	box-shadow: var(--shadow);
+}
+
+.card-image {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+}
+
+.card-body {
+	padding: 1.5rem 1.5rem 1.75rem;
+}
+
+.card h3 {
+	margin: 0 0 0.5rem;
+	font-size: 1.4rem;
+}
+
+.card p {
+	margin: 0;
+}
+
+/* Liten "Demo"-merkelapp øverst til høyre i en boks med position: relative */
+.badge {
+	position: absolute;
+	top: 1rem;
+	right: 1rem;
+	padding: 0.15rem 0.6rem;
+	border-radius: 999px;
+	background: var(--sjo);
+	color: var(--hvit);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
