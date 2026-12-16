@@ -1,0 +1,10 @@
+{
+  // Navnet på Worker-prosjektet i Cloudflare
+  "name": "demo-hytte",
+  // Hvilken versjon av Workers-kjøretiden som brukes
+  "compatibility_date": "2026-12-16",
+  // Statiske filer fra Astro-bygget serveres fra dist-mappen
+  "assets": {
+    "directory": "./dist"
+  }
+}
