@@ -54,6 +54,11 @@ img {
 	outline-offset: 3px;
 }
 
+/* main får bare fokus via skip link (tabindex="-1"), så ingen ramme rundt hele innholdet */
+main:focus {
+	outline: none;
+}
+
 /* Felles innholdsbredde */
 .container {
 	max-width: 72rem;
