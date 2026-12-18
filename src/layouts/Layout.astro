@@ -14,9 +14,11 @@ interface Props {
 	title: string;
 	description: string;
 	image?: ImageMetadata;
+	/** Skjul canonical og og:url, for eksempel på 404-siden */
+	noCanonical?: boolean;
 }
 
-const { title, description, image = heroImage } = Astro.props;
+const { title, description, image = heroImage, noCanonical = false } = Astro.props;
 
 // Kanonisk adresse bygges fra site i astro.config
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
@@ -48,7 +50,7 @@ const currentPath = Astro.url.pathname;
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		<link rel="canonical" href={canonicalUrl} />
+		{!noCanonical && <link rel="canonical" href={canonicalUrl} />}
 		<!-- Dette er en demo med fiktiv bedrift, så siden skal ikke vises i søkemotorer -->
 		<meta name="robots" content="noindex" />
 
@@ -57,7 +59,7 @@ const currentPath = Astro.url.pathname;
 		<meta property="og:locale" content="nb_NO" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		<meta property="og:url" content={canonicalUrl} />
+		{!noCanonical && <meta property="og:url" content={canonicalUrl} />}
 		<meta property="og:image" content={ogImageUrl} />
 	</head>
 	<body>

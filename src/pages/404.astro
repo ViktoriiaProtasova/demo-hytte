@@ -1,9 +1,11 @@
 ---
 // Feilside som vises når adressen ikke finnes (Cloudflare bruker dist/404.html)
 import Layout from '../layouts/Layout.astro';
+// noCanonical: 404-siden har ingen egen adresse, så den skal ikke ha canonical eller og:url
 ---
 
 <Layout title="Fant ikke siden – Fjordhytter Senja – Demo"
+	noCanonical
 	description="Siden du lette etter finnes ikke. Gå tilbake til forsiden til Fjordhytter Senja for å se hytter og opplevelser."
 >
 	<main class="not-found">
