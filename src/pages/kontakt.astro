@@ -1,5 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { cabins } from '../data/hytter';
+
+// Maks antall personer når ingen hytte er valgt (største hytte har 6 sengeplasser)
+const defaultMaxGuests = 6;
 
 // Access key til Web3Forms hentes fra .env (PUBLIC_ betyr at den kan vises i nettleseren)
 const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
@@ -121,6 +125,21 @@ const isConfigured = accessKey.trim() !== '';
 					</div>
 				</fieldset>
 
+				<!-- Hytte: verdien er navnet, så det står lesbart i e-posten. data-beds styrer maks antall personer -->
+				<div class="field">
+					<label for="cabin">Hytte</label>
+					<select id="cabin" name="cabin" data-default-max={defaultMaxGuests}>
+						<option value="Vet ikke ennå">Vet ikke ennå</option>
+						{
+							cabins.map((cabin) => (
+								<option value={cabin.name} data-slug={cabin.slug} data-beds={cabin.beds}>
+									{cabin.name} ({cabin.beds} sengeplasser)
+								</option>
+							))
+						}
+					</select>
+				</div>
+
 				<div class="field field-narrow">
 					<label for="guests">Antall personer</label>
 					<input
@@ -129,13 +148,13 @@ const isConfigured = accessKey.trim() !== '';
 						type="number"
 						required
 						min="1"
-						max="6"
+						max={defaultMaxGuests}
 						step="1"
 						value="2"
 						inputmode="numeric"
 						aria-describedby="guests-hint guests-error"
 					/>
-					<p id="guests-hint" class="hint">Fra 1 til 6 personer.</p>
+					<p id="guests-hint" class="hint">Fra 1 til {defaultMaxGuests} personer.</p>
 					<p id="guests-error" class="error" hidden></p>
 				</div>
 
@@ -199,6 +218,34 @@ const isConfigured = accessKey.trim() !== '';
 		arrival.min = today;
 		departure.min = addDays(today, 1);
 
+		// Hyttevalg: forhåndsvelg fra ?hytte= og sett maks antall personer etter sengeplasser
+		const cabinSelect = form.querySelector<HTMLSelectElement>('#cabin')!;
+		const guests = form.querySelector<HTMLInputElement>('#guests')!;
+		const guestsHint = form.querySelector<HTMLElement>('#guests-hint')!;
+		const defaultMaxGuests = Number(cabinSelect.dataset.defaultMax);
+
+		const updateMaxGuests = (revalidate = true) => {
+			const selected = cabinSelect.selectedOptions[0];
+			// Første valg ("Vet ikke ennå") har ingen data-beds, da brukes standardverdien
+			const maxGuests = Number(selected?.dataset.beds) || defaultMaxGuests;
+			guests.max = String(maxGuests);
+			guestsHint.textContent = `Fra 1 til ${maxGuests} personer.`;
+			if (revalidate && guests.value !== '') {
+				validateField(guests);
+			}
+		};
+
+		// Bare en slug som finnes i lista blir valgt; ukjente verdier ignoreres
+		const requestedSlug = new URLSearchParams(window.location.search).get('hytte');
+		const matchingOption = Array.from(cabinSelect.options).find(
+			(option) => requestedSlug !== null && option.dataset.slug === requestedSlug
+		);
+		if (matchingOption) {
+			matchingOption.selected = true;
+		}
+
+		cabinSelect.addEventListener('change', () => updateMaxGuests());
+
 		arrival.addEventListener('change', () => {
 			if (arrival.value) {
 				departure.min = addDays(arrival.value, 1);
@@ -237,7 +284,8 @@ const isConfigured = accessKey.trim() !== '';
 				case 'departure':
 					return validity.valueMissing ? 'Velg avreisedato.' : 'Avreise må være etter ankomst.';
 				case 'guests':
-					return 'Velg mellom 1 og 6 personer.';
+					// Maks følger valgt hytte (settes i updateMaxGuests)
+					return `Velg mellom 1 og ${guests.max} personer.`;
 				case 'message':
 					return validity.valueMissing
 						? 'Skriv en kort melding.'
@@ -276,6 +324,9 @@ const isConfigured = accessKey.trim() !== '';
 				}
 			});
 		});
+
+		// Sett riktig maks ved oppstart (etter forhåndsvalg), uten å vise feil med en gang
+		updateMaxGuests(false);
 
 		form.addEventListener('submit', async (event) => {
 			event.preventDefault();
@@ -370,6 +421,7 @@ const isConfigured = accessKey.trim() !== '';
 	}
 
 	input,
+	select,
 	textarea {
 		width: 100%;
 		padding: 0.7rem 0.85rem;
@@ -386,6 +438,7 @@ const isConfigured = accessKey.trim() !== '';
 	}
 
 	input:focus-visible,
+	select:focus-visible,
 	textarea:focus-visible {
 		outline: 3px solid var(--aksent);
 		outline-offset: 1px;

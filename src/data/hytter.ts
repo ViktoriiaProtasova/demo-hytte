@@ -7,6 +7,8 @@ import takeheimImage from '../assets/images/takeheim-hytte-i-take.jpg';
 import baerstuaImage from '../assets/images/baerstua-badstue-ved-fjellvann.jpg';
 
 export interface Cabin {
+	/** Unik id i URL-en, for eksempel /kontakt?hytte=fjordbu (små bokstaver, uten æ/ø/å) */
+	slug: string;
 	name: string;
 	image: ImageMetadata;
 	/** Norsk alt-tekst som beskriver bildet */
@@ -21,6 +23,7 @@ export interface Cabin {
 
 export const cabins: Cabin[] = [
 	{
+		slug: 'fjordbu',
 		name: 'Fjordbu',
 		image: fjordbuImage,
 		alt: 'Rød trehytte med torvtak på en steinete strand ved en stille fjord, med grønne fjell i skyer',
@@ -30,6 +33,7 @@ export const cabins: Cabin[] = [
 		priceFrom: 1450,
 	},
 	{
+		slug: 'nordlyshytta',
 		name: 'Nordlyshytta',
 		image: nordlyshyttaImage,
 		alt: 'Lun stue med vedovn, sofa med saueskinn og store vinduer mot nordlys over en snødekt fjord',
@@ -39,6 +43,7 @@ export const cabins: Cabin[] = [
 		priceFrom: 1950,
 	},
 	{
+		slug: 'takeheim',
 		name: 'Tåkeheim',
 		image: takeheimImage,
 		alt: 'Svart trehytte med terrasse i en lyngkledd fjellside, med tåke over fjorden nedenfor',
@@ -48,6 +53,7 @@ export const cabins: Cabin[] = [
 		priceFrom: 1200,
 	},
 	{
+		slug: 'baerstua',
 		name: 'Bærstua',
 		image: baerstuaImage,
 		alt: 'Badstue i lyst tre med vedovn og vindu mot et fjellvann omgitt av høstfargede bjørker',
