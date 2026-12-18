@@ -10,6 +10,9 @@ const defaultMaxGuests = 6;
 // Access key til Web3Forms hentes fra .env (PUBLIC_ betyr at den kan vises i nettleseren)
 const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
 const isConfigured = accessKey.trim() !== '';
+
+// Takkesiden Web3Forms sender til uten JavaScript. Absolutt adresse bygges fra site i astro.config
+const thankYouUrl = new URL('/kontakt/takk/', Astro.site).href;
 ---
 
 <Layout title="Kontakt – Fjordhytter Senja – Demo"
@@ -54,6 +57,8 @@ const isConfigured = accessKey.trim() !== '';
 				<input type="hidden" name="access_key" value={accessKey} />
 				<input type="hidden" name="subject" value="Ny forespørsel – Fjordhytter Senja (Demo)" />
 				<input type="hidden" name="from_name" value="Fjordhytter Senja – nettside" />
+				<!-- Uten JavaScript sender Web3Forms brukeren hit etter innsending (tillatt av form-action 'self') -->
+				<input type="hidden" name="redirect" value={thankYouUrl} />
 				<!-- Honeypot mot spam: skjult for alle, også skjermlesere -->
 				<input
 					type="checkbox"

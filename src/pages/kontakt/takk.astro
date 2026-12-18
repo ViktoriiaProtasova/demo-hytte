@@ -1,0 +1,40 @@
+---
+// Takkeside: Web3Forms sender hit etter innsending når JavaScript er slått av (feltet redirect i skjemaet)
+import Layout from '../../layouts/Layout.astro';
+// noCanonical: siden er bare et svar på innsending og skal ikke ha canonical eller og:url
+---
+
+<Layout title="Takk for forespørselen – Fjordhytter Senja – Demo"
+	noCanonical
+	description="Takk for forespørselen til Fjordhytter Senja. Vi har mottatt meldingen din og svarer så snart vi kan."
+>
+	<main class="thanks" id="main" tabindex="-1">
+		<div class="container">
+			<h1>Takk for forespørselen</h1>
+			<p class="lead">Vi har mottatt meldingen din og svarer så snart vi kan.</p>
+			<a class="button" href="/">Tilbake til forsiden</a>
+		</div>
+	</main>
+</Layout>
+
+<style>
+	/* Mobil først: luft rundt innholdet, samme oppsett som 404-siden */
+	.thanks {
+		padding: 4rem 0 5rem;
+		text-align: center;
+	}
+
+	.thanks h1 {
+		margin: 0 0 1rem;
+	}
+
+	.thanks .lead {
+		margin: 0 auto 2rem;
+	}
+
+	@media (min-width: 48rem) {
+		.thanks {
+			padding: 6rem 0 7rem;
+		}
+	}
+</style>
