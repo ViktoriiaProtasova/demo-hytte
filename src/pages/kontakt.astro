@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { cabins } from '../data/hytter';
+// Felles e-postadresse, vises når skjemaet ikke kan sendes
+import { contactEmail } from '../data/site';
 
 // Maks antall personer når ingen hytte er valgt (største hytte har 6 sengeplasser)
 const defaultMaxGuests = 6;
@@ -173,7 +175,8 @@ const isConfigured = accessKey.trim() !== '';
 					<p id="message-error" class="error" hidden></p>
 				</div>
 
-				<p id="form-error" class="notice notice-error" role="alert" hidden></p>
+				<!-- data-email: adressen leses av skriptet og blir en klikkbar mailto-lenke i feilmeldingen -->
+				<p id="form-error" class="notice notice-error" role="alert" data-email={contactEmail} hidden></p>
 
 				<button class="button" type="submit" disabled={!isConfigured}>Send forespørsel</button>
 
@@ -364,7 +367,12 @@ const isConfigured = accessKey.trim() !== '';
 				success.hidden = false;
 				success.focus();
 			} catch {
-				formError.textContent = 'Noe gikk galt. Prøv igjen, eller send oss en e-post.';
+				// Feilmelding med klikkbar e-postadresse (lages med DOM, ikke innerHTML)
+				const email = formError.dataset.email ?? '';
+				const emailLink = document.createElement('a');
+				emailLink.href = `mailto:${email}`;
+				emailLink.textContent = email;
+				formError.replaceChildren('Noe gikk galt. Prøv igjen, eller send oss en e-post til ', emailLink, '.');
 				formError.hidden = false;
 				submitButton.disabled = false;
 				submitButton.textContent = 'Send forespørsel';
@@ -531,6 +539,12 @@ const isConfigured = accessKey.trim() !== '';
 		border-color: #b3261e;
 		background: #fdecea;
 		color: #8c1d18;
+	}
+
+	/* E-postlenken lages av skriptet, derfor :global. Samme mørkerøde farge som teksten (god kontrast) */
+	.notice-error :global(a) {
+		color: inherit;
+		font-weight: 600;
 	}
 
 	.notice-success {

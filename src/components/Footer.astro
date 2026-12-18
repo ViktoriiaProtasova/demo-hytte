@@ -1,5 +1,6 @@
 ---
 // Felles footer for alle sider: fiktiv kontaktinfo, demo-tekst og fotokreditter
+import { contactEmail } from '../data/site';
 
 // Alle fotografene i CREDITS.md, hver bare én gang
 const photographers = [
@@ -20,7 +21,7 @@ const photographers = [
 			<address>
 				<span>Demoveien 1, 9300 Finnsnes</span>
 				<span>Telefon: +47 000 00 000</span>
-				<span>E-post: post@fjordhytter.example</span>
+				<span>E-post: {contactEmail}</span>
 			</address>
 		</div>
 		<p>Fjordhytter Senja er en demo-nettside. Ikke en ekte bedrift.</p>
