@@ -1,0 +1,12 @@
+# Sikkerhetshoder for alle sider. Cloudflare leser denne filen fra dist/.
+/*
+  # Nettleseren skal ikke gjette filtype ut fra innholdet
+  X-Content-Type-Options: nosniff
+  # Send bare domenet (ikke hele adressen) til andre nettsteder
+  Referrer-Policy: strict-origin-when-cross-origin
+  # Slå av kamera, mikrofon og posisjon – siden trenger ingen av dem
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  # Siden kan ikke vises i en iframe på andre nettsteder (eldre nettlesere)
+  X-Frame-Options: DENY
+  # Ingen innramming, <base> bare fra eget domene, og skjemaer kan bare sendes hit eller til Web3Forms
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com
