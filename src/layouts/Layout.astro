@@ -27,12 +27,13 @@ const ogImageUrl = new URL(ogImage.src, Astro.site);
 
 // Menypunkter i hovednavigasjonen
 const navItems = [
-	{ label: 'Hytter', href: '/hytter' },
-	{ label: 'Opplevelser', href: '/opplevelser' },
-	{ label: 'Kontakt', href: '/kontakt', isButton: true },
+	{ label: 'Hytter', href: '/hytter/' },
+	{ label: 'Opplevelser', href: '/opplevelser/' },
+	{ label: 'Kontakt', href: '/kontakt/', isButton: true },
 ];
 
-const currentPath = Astro.url.pathname.replace(/\/$/, '');
+// Med trailingSlash: 'always' slutter stien alltid med /, som lenkene i menyen
+const currentPath = Astro.url.pathname;
 ---
 
 <!doctype html>
