@@ -43,6 +43,9 @@ const currentPath = Astro.url.pathname;
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
+		<!-- Setter klassen js på <html> før siden tegnes, så mobilmenyen ikke blinker åpen.
+		     Uten JavaScript mangler klassen, og menyen vises som vanlig. -->
+		<script is:inline>document.documentElement.classList.add('js');</script>
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<!-- Reserve for nettlesere uten støtte for SVG-favicon -->
 		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -72,13 +75,12 @@ const currentPath = Astro.url.pathname;
 			<div class="header-inner">
 				<a class="logo" href="/">Fjordhytter Senja</a>
 
-				<!-- Menyknappen vises bare på mobil, og først når JavaScript er lastet -->
+				<!-- Menyknappen vises bare på mobil, og bare når <html> har klassen js (styres av CSS) -->
 				<button
 					class="menu-toggle"
 					type="button"
 					aria-expanded="false"
 					aria-controls="main-nav"
-					hidden
 				>
 					<span class="menu-icon" aria-hidden="true"></span>
 					<span class="menu-label">Meny</span>
@@ -114,10 +116,7 @@ const currentPath = Astro.url.pathname;
 			const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
 
 			if (header && toggle) {
-				// Uten JavaScript er menyen alltid synlig; med JavaScript skjules den bak knappen
-				header.classList.add('has-js');
-				toggle.hidden = false;
-
+				// Knappen vises og menyen skjules av CSS via klassen js på <html> (se <head>)
 				const setOpen = (isOpen: boolean) => {
 					toggle.setAttribute('aria-expanded', String(isOpen));
 					header.classList.toggle('is-open', isOpen);
@@ -176,8 +175,9 @@ const currentPath = Astro.url.pathname;
 		text-decoration: none;
 	}
 
+	/* Uten JavaScript er knappen skjult, siden menyen da alltid er synlig */
 	.menu-toggle {
-		display: inline-flex;
+		display: none;
 		align-items: center;
 		gap: 0.6rem;
 		padding: 0.55rem 0.9rem;
@@ -190,8 +190,9 @@ const currentPath = Astro.url.pathname;
 		cursor: pointer;
 	}
 
-	.menu-toggle[hidden] {
-		display: none;
+	/* Med JavaScript vises knappen samtidig som menyen skjules */
+	:global(html.js) .menu-toggle {
+		display: inline-flex;
 	}
 
 	/* Hamburger-ikon tegnet med CSS: tre streker */
@@ -242,12 +243,12 @@ const currentPath = Astro.url.pathname;
 		width: 100%;
 	}
 
-	/* Med JavaScript er menyen skjult på mobil til den åpnes */
-	.has-js .main-nav {
+	/* Med JavaScript (klassen js på <html>) er menyen skjult på mobil til den åpnes */
+	:global(html.js) .main-nav {
 		display: none;
 	}
 
-	.has-js.is-open .main-nav {
+	:global(html.js) .is-open .main-nav {
 		display: block;
 	}
 
@@ -299,12 +300,12 @@ const currentPath = Astro.url.pathname;
 		}
 
 		.menu-toggle,
-		.menu-toggle:not([hidden]) {
+		:global(html.js) .menu-toggle {
 			display: none;
 		}
 
 		.main-nav,
-		.has-js .main-nav {
+		:global(html.js) .main-nav {
 			display: block;
 			width: auto;
 		}
