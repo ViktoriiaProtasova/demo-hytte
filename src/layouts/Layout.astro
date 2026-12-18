@@ -5,13 +5,25 @@ import '@fontsource/fraunces/600.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/600.css';
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Footer from '../components/Footer.astro';
+import heroImage from '../assets/images/fjord-med-svingete-vei.jpg';
 
 interface Props {
 	title: string;
+	description: string;
+	image?: ImageMetadata;
 }
 
-const { title } = Astro.props;
+const { title, description, image = heroImage } = Astro.props;
+
+// Kanonisk adresse bygges fra site i astro.config
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+
+// Delingsbilde for Open Graph: 1200 px bredt JPG med absolutt adresse
+const ogImage = await getImage({ src: image, width: 1200, format: 'jpg' });
+const ogImageUrl = new URL(ogImage.src, Astro.site);
 
 // Menypunkter i hovednavigasjonen
 const navItems = [
@@ -34,6 +46,18 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '');
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalUrl} />
+		<!-- Dette er en demo med fiktiv bedrift, så siden skal ikke vises i søkemotorer -->
+		<meta name="robots" content="noindex" />
+
+		<!-- Open Graph: forhåndsvisning ved deling i sosiale medier -->
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="nb_NO" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:image" content={ogImageUrl} />
 	</head>
 	<body>
 		<!-- Tydelig merking: dette er ikke en ekte bedrift -->
