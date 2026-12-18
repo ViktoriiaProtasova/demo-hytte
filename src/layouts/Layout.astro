@@ -66,6 +66,9 @@ const currentPath = Astro.url.pathname;
 		<meta property="og:image" content={ogImageUrl} />
 	</head>
 	<body>
+		<!-- Hopp over menyen: første element som får fokus med Tab -->
+		<a class="skip-link" href="#main">Hopp til innhold</a>
+
 		<!-- Tydelig merking: dette er ikke en ekte bedrift -->
 		<p class="demo-banner" role="note">
 			<strong>Demo</strong> – fiktiv bedrift laget for å vise webdesign. Hyttene finnes ikke.
@@ -138,6 +141,27 @@ const currentPath = Astro.url.pathname;
 </html>
 
 <style>
+	/* Skip link: skjult over kanten til den får tastaturfokus, da glir den inn øverst */
+	.skip-link {
+		position: absolute;
+		top: 0.5rem;
+		left: 0.5rem;
+		z-index: 100;
+		padding: 0.75rem 1.25rem;
+		border: 2px solid var(--sjo);
+		border-radius: 0.5rem;
+		background: var(--hvit);
+		color: var(--sjo);
+		font-weight: 600;
+		text-decoration: none;
+		transform: translateY(-200%);
+	}
+
+	/* Mørk blå tekst på hvit bakgrunn gir høy kontrast (over 12:1) */
+	.skip-link:focus {
+		transform: translateY(0);
+	}
+
 	/* Demo-stripe øverst på alle sider */
 	.demo-banner {
 		margin: 0;
