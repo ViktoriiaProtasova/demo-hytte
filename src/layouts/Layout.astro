@@ -14,11 +14,20 @@ interface Props {
 	title: string;
 	description: string;
 	image?: ImageMetadata;
+	/** Alt-tekst for delingsbildet (og:image:alt). Bør settes sammen med image */
+	imageAlt?: string;
 	/** Skjul canonical og og:url, for eksempel på 404-siden */
 	noCanonical?: boolean;
 }
 
-const { title, description, image = heroImage, noCanonical = false } = Astro.props;
+const {
+	title,
+	description,
+	image = heroImage,
+	// Standard: beskrivelse av hero-bildet, som er standard delingsbilde
+	imageAlt = 'Blank fjord omgitt av grønne fjell og en svingete vei langs skogen',
+	noCanonical = false,
+} = Astro.props;
 
 // Kanonisk adresse bygges fra site i astro.config
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
@@ -63,7 +72,14 @@ const currentPath = Astro.url.pathname;
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		{!noCanonical && <meta property="og:url" content={canonicalUrl} />}
+		<meta property="og:site_name" content="Fjordhytter Senja" />
 		<meta property="og:image" content={ogImageUrl} />
+		<!-- Størrelsen gjør at forhåndsvisningen kan vises allerede første gang lenken deles -->
+		<meta property="og:image:width" content={String(ogImage.attributes.width)} />
+		<meta property="og:image:height" content={String(ogImage.attributes.height)} />
+		<meta property="og:image:alt" content={imageAlt} />
+		<!-- Stort bilde ved deling på X (Twitter) -->
+		<meta name="twitter:card" content="summary_large_image" />
 	</head>
 	<body>
 		<!-- Hopp over menyen: første element som får fokus med Tab -->
