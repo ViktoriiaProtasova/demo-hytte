@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Personlige editor-innstillinger (VS Code) skal ikke i Git
+.vscode/settings.json
